@@ -1,0 +1,9 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: "Customer dimension — identity of customers, location of customers, and lifetime value."
+    columns:
+      - name: customer_id
+        description: "Primary key."
+        data_tests: [unique, not_null]

@@ -1,0 +1,12 @@
+
+    
+    
+    truncate table "analytics"."dev_assignment"."rating_descriptions";
+    -- dbt seed --
+    
+          insert into "analytics"."dev_assignment"."rating_descriptions" ("rating", "description") values
+          (%s,%s),(%s,%s),(%s,%s),(%s,%s),(%s,%s)
+      
+
+;
+  

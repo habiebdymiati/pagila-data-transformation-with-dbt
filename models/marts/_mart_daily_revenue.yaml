@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: mart_daily_revenue
+    description: "Amount daily revenue per date dan store."
+    columns:
+      - name: paid_date  
+        data_tests:
+          - relationships:
+              to: ref('fact_payments')
+              field: paid_date
+
+              

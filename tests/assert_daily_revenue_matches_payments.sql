@@ -1,0 +1,18 @@
+with mart as (
+    select 
+        sum(total_payments) as mart_total_payments,
+        sum(total_revenue) as mart_total_revenue
+    from {{ ref('mart_daily_revenue') }}
+),
+
+source_payments as (
+    select 
+        count(payment_id) as src_total_payments,
+        sum(amount) as src_total_revenue
+    from {{ ref('stg_payments') }}
+)
+
+select *
+from mart, source_payments
+where mart.mart_total_payments != source_payments.src_total_payments
+   or mart.mart_total_revenue != source_payments.src_total_revenue

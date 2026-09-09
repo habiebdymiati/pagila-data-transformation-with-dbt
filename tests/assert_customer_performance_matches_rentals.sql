@@ -1,0 +1,19 @@
+with mart as (
+    select 
+        sum(total_rentals) as mart_total_rentals,
+        sum(lifetime_payment_total) as mart_lifetime_payments
+    from {{ ref('mart_customer_performance') }}
+),
+
+source_rentals as (
+    select count(rental_id) as src_total_rentals from {{ ref('stg_rentals') }}
+),
+
+source_payments as (
+    select sum(amount) as src_lifetime_payments from {{ ref('stg_payments') }}
+)
+
+select *
+from mart, source_rentals, source_payments
+where mart.mart_total_rentals != source_rentals.src_total_rentals
+   or mart.mart_lifetime_payments != source_payments.src_lifetime_payments

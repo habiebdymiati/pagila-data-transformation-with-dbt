@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: mart_customer_performance
+    description: "Average payment value per customers in lifetime."
+    columns:
+      - name: customer_id
+        data_tests: [unique, not_null]    
+      - name: customer_id
+        data_tests:
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id

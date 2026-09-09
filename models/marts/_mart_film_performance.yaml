@@ -1,0 +1,14 @@
+version: 2
+
+models:
+  - name: mart_film_performance
+    description: "Performance per film, rate rentals and total amount per film rental."
+    columns:
+      - name: film_id
+        data_tests:
+          - relationships:
+              to: ref('dim_films')
+              field: film_id
+      - name: total_revenue
+        data_tests:
+          - not_null

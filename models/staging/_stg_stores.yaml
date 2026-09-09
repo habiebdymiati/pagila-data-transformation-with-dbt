@@ -1,0 +1,8 @@
+version: 2
+
+models:
+ - name: stg_stores
+   description: "One row per stores."
+   columns:
+      - name: store_id
+        data_tests: [unique, not_null]

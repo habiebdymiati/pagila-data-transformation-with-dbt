@@ -1,0 +1,8 @@
+version: 2
+
+models:
+ - name: dim_films
+   description: "Film dimension — catalogue enriched with category and rating label."
+   columns:
+      - name: film_id
+        data_tests: [unique, not_null]
