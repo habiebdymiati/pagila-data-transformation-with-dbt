@@ -1,0 +1,3 @@
+# Keluaran dbt yang dibuat ulang tiap dijalankan
+logs/
+target/
